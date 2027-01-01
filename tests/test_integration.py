@@ -1,8 +1,12 @@
+from pathlib import Path
 from unittest.mock import patch
 
 import pytest
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.icon import async_get_icons
+from homeassistant.helpers.translation import async_get_translations
+from homeassistant.setup import async_setup_component
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.sungrow_ev_charger.charger import Charger
@@ -10,6 +14,7 @@ from custom_components.sungrow_ev_charger.const import DOMAIN
 from custom_components.sungrow_ev_charger.modbus import ModbusClient
 
 PRE = "sungrow_ev_charger"
+BRAND = Path(__file__).parent.parent / "custom_components" / DOMAIN / "brand"
 
 
 @pytest.fixture(autouse=True)
@@ -116,3 +121,17 @@ async def test_config_flow(hass, dongle):
     assert result["type"] == "create_entry"
     await hass.async_block_till_done()
     assert await hass.config_entries.async_unload(result["result"].entry_id)
+
+
+async def test_icons(hass, entry, hass_client):
+    icons = await async_get_icons(hass, "entity", [DOMAIN])
+    strings = await async_get_translations(hass, "en", "entity", [DOMAIN])
+    named = {tuple(k.split(".")[3:5]) for k in strings if k.endswith(".name")}
+    assert {(d, k) for d, keys in icons[DOMAIN].items() for k in keys} == named
+
+    assert await async_setup_component(hass, "brands", {})
+    client = await hass_client()
+    for image in ("icon.png", "icon@2x.png"):
+        response = await client.get(f"/api/brands/integration/{DOMAIN}/{image}")
+        assert response.status == 200
+        assert await response.read() == (BRAND / image).read_bytes()

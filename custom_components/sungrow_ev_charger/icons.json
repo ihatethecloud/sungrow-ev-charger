@@ -1,0 +1,37 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "ready": {
+        "default": "mdi:power-plug-off",
+        "state": { "on": "mdi:power-plug" }
+      }
+    },
+    "button": {
+      "start": { "default": "mdi:play" },
+      "stop": { "default": "mdi:stop" }
+    },
+    "number": {
+      "current": { "default": "mdi:current-ac" }
+    },
+    "select": {
+      "mode": {
+        "default": "mdi:ev-station",
+        "state": {
+          "customized": "mdi:calendar-clock",
+          "eco": "mdi:leaf"
+        }
+      }
+    },
+    "sensor": {
+      "session_energy": { "default": "mdi:battery-charging" },
+      "status": {
+        "default": "mdi:ev-station",
+        "state": { "fault": "mdi:alert-circle" }
+      }
+    },
+    "time": {
+      "end_time": { "default": "mdi:clock-end" },
+      "start_time": { "default": "mdi:clock-start" }
+    }
+  }
+}
