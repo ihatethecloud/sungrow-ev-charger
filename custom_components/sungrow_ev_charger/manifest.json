@@ -1,11 +1,14 @@
 {
   "domain": "sungrow_ev_charger",
   "name": "Sungrow EV Charger",
-  "codeowners": [],
+  "codeowners": [
+    "@ihatethecloud"
+  ],
   "config_flow": true,
-  "documentation": "https://github.com/mkaiser/Sungrow-SHx-Inverter-Modbus-Home-Assistant/blob/main/doc/wallbox_registers.md",
+  "documentation": "https://github.com/ihatethecloud/sungrow-ev-charger",
   "integration_type": "device",
   "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/ihatethecloud/sungrow-ev-charger/issues",
   "requirements": [],
   "version": "0.1.0"
 }

@@ -27,8 +27,8 @@ SH6.0RS with an AC007E-01.
 
 ## Install
 
-Copy `custom_components/sungrow_ev_charger` to Home Assistant's
-`custom_components`, restart, and add **Sungrow EV Charger** under
+Add this repository to the Marketplace (HACS) as a custom repository of type
+Integration, download it, restart Home Assistant, and add **Sungrow EV Charger** under
 Settings > Devices & services.
 
 ## Tests
