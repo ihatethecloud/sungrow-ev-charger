@@ -66,6 +66,7 @@ async def test_entities(hass, entry):
         f"number.{PRE}_charging_current": "24.0",
         f"select.{PRE}_charging_mode": "customized",
         f"sensor.{PRE}_status": "completed",
+        f"sensor.{PRE}_energy_charged_until_now": "4.816",
         f"time.{PRE}_start_time": "00:30:00",
         f"time.{PRE}_end_time": "23:26:00",
     }

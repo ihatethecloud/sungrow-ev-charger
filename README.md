@@ -14,6 +14,7 @@ SH6.0RS with an AC007E-01.
 | Start charging, Stop charging | Start checks readiness first and reports an error if the car does not charge. |
 | Ready to charge | Off when a charge cannot start; `blocked_by` lists why. |
 | Status | What the charger reports. |
+| Energy charged until now | Energy added in the current charge, in kWh. |
 
 ## Behaviour
 

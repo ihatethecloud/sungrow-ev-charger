@@ -29,6 +29,11 @@ def test_window_until_midnight_and_invalid():
     assert decode_window([0, 0, 0, 0]) is None
 
 
+async def test_session_energy_above_16_bits(charger, dongle):
+    dongle.ev_in.update({21309: 4464, 21310: 1})
+    assert (await charger.read()).session_wh == 70000
+
+
 async def test_start_and_stop(charger, dongle):
     await charger.start()
     assert (await charger.read()).charging

@@ -19,7 +19,7 @@ class FakeDongle:
         # 2027-01-02 00:30 to 23:26, the words read from the real inverter
         self.inv.update({33545: 17672, 33546: 27448, 33547: 34696, 33548: 27449})
         self.ev_in = dict.fromkeys(range(21299, 21322), 0)
-        self.ev_in.update({21262: 320, 21311: 912, 21316: 6})
+        self.ev_in.update({21262: 320, 21309: 4816, 21311: 912, 21316: 6})
         self.ev_hold = {21210: 1}
         self.writes = []
         self.drop = 0

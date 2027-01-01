@@ -26,8 +26,8 @@ REG_CURRENT = 33544
 REG_WINDOW = 33545
 # Wallbox
 EV_RATED = 21262  # input, 0.1 A
-EV_LIVE = 21311  # input: pilot voltage ... 21316: status
-EV_LIVE_COUNT = 6
+EV_LIVE = 21309  # input: session energy (2 words), 21311 pilot ... 21316 status
+EV_LIVE_COUNT = 8
 EV_AVAILABLE = 21210  # holding
 
 ON = 0xAA
@@ -74,6 +74,7 @@ class State:
     pilot_volts: float
     available: bool
     rated_amps: float
+    session_wh: int
 
     @property
     def enabled(self) -> bool:
@@ -163,10 +164,11 @@ class Charger:
             mode=inv[REG_MODE - INV_BLOCK],
             amps=inv[REG_CURRENT - INV_BLOCK] / 10,
             window=decode_window(inv[at : at + 4]),
-            status=STATUS.get(live[5], "reserved"),
-            pilot_volts=live[0] / 100,
+            status=STATUS.get(live[7], "reserved"),
+            pilot_volts=live[2] / 100,
             available=available[0] == 1,
             rated_amps=rated[0] / 10,
+            session_wh=live[0] | live[1] << 16,
         )
 
     async def start(self) -> None:
