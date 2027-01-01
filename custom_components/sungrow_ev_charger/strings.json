@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "host": "WiNet address",
+          "port": "Port",
+          "inverter_unit": "Inverter Modbus ID",
+          "charger_unit": "Charger Modbus ID"
+        },
+        "data_description": {
+          "host": "IP address of the inverter's WiNet-S dongle.",
+          "charger_unit": "Usually 2, 3 or 4."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The inverter or charger did not answer. Check the address and Modbus IDs.",
+      "not_linked": "The inverter answered, but no charger is linked to it."
+    },
+    "abort": { "already_configured": "This charger is already configured." }
+  },
+  "entity": {
+    "binary_sensor": { "ready": { "name": "Ready to charge" } },
+    "button": {
+      "start": { "name": "Start charging" },
+      "stop": { "name": "Stop charging" }
+    },
+    "number": { "current": { "name": "Charging current" } },
+    "select": {
+      "mode": {
+        "name": "Charging mode",
+        "state": { "eco": "ECO", "customized": "Customized" }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "idle": "Idle",
+          "standby": "Standby",
+          "charging": "Charging",
+          "suspended_by_charger": "Suspended by charger",
+          "suspended_by_car": "Suspended by car",
+          "completed": "Completed",
+          "reserved": "Reserved",
+          "disabled": "Disabled",
+          "fault": "Fault"
+        }
+      }
+    },
+    "time": {
+      "start_time": { "name": "Start time" },
+      "end_time": { "name": "End time" }
+    }
+  },
+  "exceptions": {
+    "communication": { "message": "Could not talk to the charger: {error}" },
+    "not_ready": { "message": "The charger is not ready: {reasons}" },
+    "did_not_start": { "message": "Charging was switched on, but the car did not start charging. Charger status: {status}" },
+    "not_confirmed": { "message": "The inverter did not apply the change." },
+    "current_out_of_range": { "message": "The current must be between 6 A and {max} A." },
+    "end_before_start": { "message": "The end time must be later than the start time. To move both later, set the end time first." }
+  }
+}
